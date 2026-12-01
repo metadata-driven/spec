@@ -188,8 +188,10 @@ attrs:
 ## Declare predefined records
 
 A model's `items` can declare records that come with the application. The
-`game_guide` account has a fixed ID and is read-only in ordinary application
-operations. Its `data` supplies the values of the `user` fields.
+`game_guide` account uses the fixed ID `1`. At startup, the application
+creates the record if needed and writes only the fields listed in `data`.
+The ID and those fields are read-only through the model API. Other fields
+keep their stored values and can be updated normally.
 
 ```yaml
 items:
