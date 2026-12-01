@@ -55,7 +55,6 @@ models:
     to_icon: '{type.icon}'
 
     domains: [shop, game, website]
-    source: maindb
 
     enums:
       - name: type
@@ -122,26 +121,23 @@ models:
         title: Activity
         icon: 🟢
         description: Current status and location
+        source: realtime
         attrs:
           - name: online
             title: Online
             type: bool
-            source: realtime
 
           - name: last_seen
             title: Last seen
             type: datetime
-            source: realtime
 
           - name: latitude
             title: Latitude
             type: number(9,6)
-            source: realtime
 
           - name: longitude
             title: Longitude
             type: number(9,6)
-            source: realtime
 
       - name: manager
         title: Manager

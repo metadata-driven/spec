@@ -57,7 +57,7 @@ sources: []
 | `domains` | Optional logical classifications referenced by models and attributes. |
 | `enums` | Ordered root enum declarations. |
 | `models` | Ordered model declarations; this section exists only at the document root. |
-| `sources` | Storage, search, file, API, composite, or other data backends. |
+| `sources` | Ordered declarations of storage, search, file, API, composite, or other data backends. |
 
 The order of top-level mapping keys has no meaning. The order of models,
 attributes, enums, enum values, indexes, and predefined items is preserved and
@@ -192,8 +192,9 @@ The SQL table `mega_game.users` belongs to the `maindb` source.
 
 ## Attribute groups
 
-Attributes may be grouped for presentation in an editor. A group is declared
-inside `attrs` and contains its attributes in a nested `attrs` list:
+Attribute groups organize presentation in an editor and can supply a shared
+storage source. A group is declared inside `attrs` and contains its attributes
+in a nested `attrs` list:
 
 ```yaml
 models:
@@ -219,14 +220,13 @@ model. The group references the same `user.login` node as the model, and the
 attribute's parent remains `user`. A group has no child nodes. Group and
 attribute order follows the YAML declaration. The model includes all its
 attributes. An editor may show ungrouped attributes, including implicit
-identifiers, on a default tab. Groups do not affect storage or generated
-model structure.
+identifiers, on a default tab.
 
 A group declaration has `group` instead of `name`; an attribute with a `name`
 may still use `group` as a custom property. Attribute names cannot contain dots
 and must be unique across the model, including all groups. Group names must be
-unique within the model. Groups support `title`, `icon`, `description`, and
-`options`.
+unique within the model. Groups support `title`, `icon`, `description`,
+`options`, and `source`.
 
 ## Domains
 
@@ -300,15 +300,22 @@ reference other sources. Source composition is intentionally not specified yet.
 
 ### Authoritative storage
 
-`model.source` is the default authoritative source for the model's set and
-attributes:
+The first declaration in `sources` is the document's default source. An absent
+or empty list leaves the document without a default source. Memory sources
+generated for enums are outside the declared list.
+
+Models inherit the document's default source for their sets and attributes.
+`model.source` overrides it:
 
 ```yaml
 - name: user
   source: maindb
 ```
 
-An attribute may override it:
+A group inherits the model's effective source unless it declares `source`.
+A grouped attribute inherits the group's effective source. An ungrouped
+attribute inherits the model's effective source. Either may declare its own
+`source`:
 
 ```yaml
 - name: online
@@ -319,7 +326,7 @@ An attribute may override it:
 The effective source is:
 
 ```text
-attribute.source ?? model.source
+attribute.source ?? group.source ?? model.source ?? document default source
 ```
 
 This allows one logical `user` value and one logical `users` set to be assembled
