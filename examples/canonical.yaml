@@ -371,7 +371,7 @@ sources:
     title: Accounts and orders
     description: Stores player accounts and storefront orders
     icon: 🗄️
-    conn: 'mysql://mega_game_app@/mega_game'
+    conn: 'mysql://mega_game_app@/mega_game?create'
 
   - name: gamedb
     title: Game server registry

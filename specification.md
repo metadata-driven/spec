@@ -283,7 +283,7 @@ sources:
     title: Accounts and orders
     description: Stores player accounts and storefront orders
     icon: 🗄️
-    conn: 'mysql://mega_game_app@/mega_game'
+    conn: 'mysql://mega_game_app@/mega_game?create'
 
   - name: realtime
     title: Realtime storage
@@ -293,6 +293,11 @@ sources:
 `conn` is an opaque provider connection string. Its scheme selects or assists
 in selecting the appropriate adapter. Credentials and deployment-specific
 values may later be supplied through an external configuration mechanism.
+
+The MySQL adapter supports the `create` query option. `?create` and
+`?create=true` create the named database if it is missing, before applying the
+model schema. Omit the option or use `?create=false` to disable database
+creation. New databases use `utf8mb4` with `utf8mb4_unicode_ci`.
 
 A source declaration itself has no fixed physical shape. Its adapter may combine
 several resources, such as a database and an internal cache, and may eventually
