@@ -114,8 +114,8 @@ If `to_title` is omitted or set to an empty string, the runtime selects one
 default per model. A stored scalar string `title` attribute takes priority over
 a `name` attribute of the same type. The selected template supplies the title,
 including an empty result. Models without either attribute use the instance
-UID. The Go runtime compiles `{title}`, `{name}`, or `{UID}` with the same text
-parser as an explicit `to_title`. With the default Go parser, `{UID}` produces
+UID. The Go runtime compiles `{{title}}`, `{{name}}`, or `{{UID}}` with the same text
+parser as an explicit `to_title`. With the default Go parser, `{{UID}}` produces
 a title such as `user-123`. Rendering the UID may assign an ID and write pending
 data. The title is empty if no ID is available.
 
@@ -124,9 +124,9 @@ data. The title is empty if no ID is available.
   title: Player account
   description: A registered Mega Game player
   icon: 👤
-  to_title: '{name} (@{login})'
-  to_description: '{role.title} · Account #{id}'
-  to_icon: '{role.icon}'
+  to_title: '{{name}} (@{{login}})'
+  to_description: '{{role.title}} · Account #{{id}}'
+  to_icon: '{{role.icon}}'
 ```
 
 ## Declare enumerations
@@ -176,13 +176,13 @@ models:
 ```
 
 Add `sessions` under `user.attrs` to query a player's sessions in creation
-order. The query resolves `{id}` against the current player.
+order. The query resolves `{{id}}` against the current player.
 
 ```yaml
 attrs:
   - name: sessions
     type: set<session>
-    query: 'from(sessions) where(user={id}) order(ts)'
+    query: 'from(sessions) where(user={{id}}) order(ts)'
 ```
 
 ## Declare predefined records
@@ -250,7 +250,7 @@ attrs:
     title: Amount
     type: number(12,2)
     format: '#,##0.00'
-    unit: '{currency.title}'
+    unit: '{{currency.title}}'
 ```
 
 ## Connect databases and add indexes

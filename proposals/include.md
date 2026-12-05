@@ -83,7 +83,7 @@ models:
 
       - name: invoices
         type: set<invoice>
-        query: 'from(invoices) where(user={id})'
+        query: 'from(invoices) where(user={{id}})'
 
     indexes:
       - attrs: [login, billing_email]

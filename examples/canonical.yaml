@@ -50,9 +50,9 @@ models:
     set_description: All application users
     set_icon: 👥
 
-    to_title: '{login}'
-    to_description: '{UID} @{login} ({display_name})'
-    to_icon: '{type.icon}'
+    to_title: '{{login}}'
+    to_description: '{{UID}} @{{login}} ({{display_name}})'
+    to_icon: '{{type.icon}}'
 
     domains: [shop, game, website]
 
@@ -182,17 +182,17 @@ models:
       - name: orders
         title: Orders
         type: set<order>
-        query: 'from(orders) where(user={id}) order(ts)'
+        query: 'from(orders) where(user={{id}}) order(ts)'
 
       - name: recent_orders
         title: Recent orders
         type: set<order>
-        query: 'where(user={id}) order(ts)'
+        query: 'where(user={{id}}) order(ts)'
 
       - name: sessions
         title: Sessions
         type: set<session>
-        query: 'from(sessions) where(user={id}) order(ts)'
+        query: 'from(sessions) where(user={{id}}) order(ts)'
 
     indexes:
       - attrs: [type, active]
@@ -228,8 +228,8 @@ models:
     set_description: User authentication sessions
     set_icon: 🔐
 
-    to_title: '{sid}'
-    to_description: '{ts} ({host.ip})'
+    to_title: '{{sid}}'
+    to_description: '{{ts}} ({{host.ip}})'
     to_icon: 🔑
 
     source: realtime
@@ -278,8 +278,8 @@ models:
     set_description: All customer orders
     set_icon: 🧾
 
-    to_title: 'Order #{id}'
-    to_description: '{status.title}, {amount} {currency.title}'
+    to_title: 'Order #{{id}}'
+    to_description: '{{status.title}}, {{amount}} {{currency.title}}'
     to_icon: 📦
 
     source: maindb
@@ -321,10 +321,10 @@ models:
         type: currency
 
       - name: amount
-        title: 'Enter amount in {currency.title}'
-        description: 'Order amount in {currency.title}'
-        icon: '{currency.icon}'
-        unit: '{currency.title}'
+        title: 'Enter amount in {{currency.title}}'
+        description: 'Order amount in {{currency.title}}'
+        icon: '{{currency.icon}}'
+        unit: '{{currency.title}}'
         type: number(12,2)
         format: '#,##0.00'
 
@@ -350,7 +350,7 @@ models:
     set_description: Registered network hosts
     set_icon: 🌐
 
-    to_title: '{ip}'
+    to_title: '{{ip}}'
     to_icon: 🖥️
 
     source: gamedb
