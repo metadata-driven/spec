@@ -379,8 +379,8 @@ models:
 | `to_icon` | Optional instance icon as a literal or template. |
 | `source` | Default authoritative source. |
 | `domains` | Domain name or ordered list of names. Provides the default for attributes. |
-| `set` | Canonical queryable set name. |
-| `set_title` | Set title. |
+| `set` | Canonical queryable set name. Defaults to `name` when omitted. An empty string or `null` disables the set. |
+| `set_title` | Set title. When omitted or empty, defaults to the effective set name with its first letter capitalized. |
 | `set_description` | Set description. |
 | `set_icon` | Set icon. |
 | `attrs` | Ordered attribute declarations. |
@@ -434,10 +434,11 @@ instance value empty. The collection has its own presentation through
 
 ### Identifiers
 
-The parser adds an unsigned 64-bit `id` attribute to every model that declares
-`set`. Models without a set have no identifier attribute. The name `id` is
-reserved in model attribute declarations. Model references, indexes, queries,
-and templates can use the generated attribute.
+The parser adds an unsigned 64-bit `id` attribute to every model with a
+queryable set, including models that use the default set name. A model whose
+`set` is explicitly empty or `null` has no identifier attribute. The name `id`
+is reserved in model attribute declarations. Model references, indexes,
+queries, and templates can use the generated attribute.
 
 ## Attributes
 
