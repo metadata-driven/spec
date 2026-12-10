@@ -95,11 +95,16 @@ models:
           - name: login
             title: Login
             type: string(25)
+            required: true
             index: regular
 
           - name: display_name
-            title: Display name
+            title: Display name # Defaults to string(255).
+
+          - name: bio
+            title: Biography
             type: string
+            multiline: true
 
           - name: birthday
             title: Birthday
