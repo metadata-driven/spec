@@ -40,6 +40,7 @@ title: Mega Game
 description: Mega Game sample application with multiplayer game servers and an online store
 icon: 🕹️
 
+vars: {}
 domains: []
 enums: []
 models: []
@@ -54,6 +55,7 @@ sources: []
 | `description` | Optional application description. |
 | `icon` | Optional application icon. |
 | `options` | Optional application settings as defined in [Common metadata object](#common-metadata-object). |
+| `vars` | Optional mapping of application-defined variables. |
 | `domains` | Optional logical classifications referenced by models and attributes. |
 | `enums` | Ordered root enum declarations. |
 | `models` | Ordered model declarations; this section exists only at the document root. |
@@ -63,6 +65,14 @@ The order of top-level mapping keys has no meaning. The order of models,
 attributes, enums, enum values, indexes, and predefined items is preserved and
 may be used by editors and generators. For an item without an explicit `id`,
 this order also determines its effective ID.
+
+### Application variables
+
+The top-level `vars` field is a mapping with string keys. The application
+defines the keys and their meaning. Values may be scalars, sequences, or
+nested mappings with string keys. The parser preserves the values for the
+application to interpret. A `null` value for `vars` is equivalent to omitting
+the field.
 
 ## Format version
 

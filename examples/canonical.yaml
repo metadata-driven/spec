@@ -4,6 +4,10 @@ title: Mega Game
 description: Mega Game sample application with multiplayer game servers and an online store
 icon: 🕹️
 
+vars:
+  secret: example-secret
+  apiKey: example-key
+
 domains:
   - name: website
     title: Website
