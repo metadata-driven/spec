@@ -45,11 +45,13 @@ enums:
 
 models:
   - name: user
+    previous_name: player
     title: Player account
     description: A registered Mega Game player
     icon: 👤
 
     set: users
+    previous_set: players
     set_title: Users
     set_description: All application users
     set_icon: 👥
@@ -103,6 +105,7 @@ models:
             index: regular
 
           - name: display_name
+            previous_name: nickname
             title: Display name # Defaults to string(255).
 
           - name: bio

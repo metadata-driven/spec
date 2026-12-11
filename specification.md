@@ -384,12 +384,14 @@ models:
 | Field | Meaning |
 | --- | --- |
 | Common fields | `title`, `description`, and `icon` are literal presentation values for the model definition. |
+| `previous_name` | Optional former model name for a configuration transition. |
 | `to_title` | Optional instance title as a literal or template. |
 | `to_description` | Optional instance description as a literal or template. |
 | `to_icon` | Optional instance icon as a literal or template. |
 | `source` | Default authoritative source. |
 | `domains` | Domain name or ordered list of names. Provides the default for attributes. |
 | `set` | Canonical queryable set name. Defaults to `name` when omitted. An empty string or `null` disables the set. |
+| `previous_set` | Optional former effective set name for a configuration transition. |
 | `set_title` | Set title. When omitted or empty, defaults to the effective set name with its first letter capitalized. |
 | `set_description` | Set description. |
 | `set_icon` | Set icon. |
@@ -472,6 +474,7 @@ attrs:
 | Field | Meaning |
 | --- | --- |
 | Common fields | Attribute identity and presentation. |
+| `previous_name` | Optional former name of the attribute within its owning model. |
 | `type` | Complete value type expression. Defaults to `string(255)` when omitted or `null`. Use `string` to leave the length unspecified. |
 | `format` | Optional type-specific input and display pattern. |
 | `unit` | Optional trailing-unit presentation. |
@@ -559,6 +562,32 @@ The authoring format normally omits `kind`. The parser infers it:
 | Scalar, reference, or `T[]` | `KindAttr` |
 | `enum` or `enum[]` declaration | `KindAttr` for the field and `KindEnum` for its type |
 | `set<T>` | `KindSet` |
+
+## Renaming models, sets, and attributes
+
+`previous_name` records a former model or attribute name. `previous_set`
+records the model's former effective set name, including a name that previously
+defaulted to the model's `name`. The two model fields are independent.
+
+Each field accepts one local identifier as a string. Omission, `null`, and an
+empty string all leave the former name unspecified. Paths, type references,
+queries, and other lookups use the current names.
+
+```yaml
+models:
+  - name: user
+    previous_name: player
+    set: users
+    previous_set: players
+    attrs:
+      - name: display_name
+        previous_name: nickname
+```
+
+Migration tools can use these fields to match declarations across configurations.
+A storage adapter can use `previous_set` for a table and an attribute's
+`previous_name` for a stored column. Support for applying renames depends on
+the migration tool or storage adapter.
 
 ## Type expressions
 
