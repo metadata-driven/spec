@@ -483,7 +483,7 @@ attrs:
 | `source` | Authoritative source override. |
 | `domains` | Optional domain name or ordered list of names. Defaults to the model declaration's domains. |
 | `index` | Shorthand single-attribute index type (`regular`, `unique`, or `fulltext`). |
-| `lookup` | Query used to present selectable reference candidates. |
+| `lookup` | Query used to present selectable candidates for a model reference. |
 | `query` | Query used to compute a `set<T>` value. |
 | `items` | Values declared by an inline `enum` or `enum[]`. |
 
@@ -964,7 +964,7 @@ that enum definition.
 
 ### Reference lookup
 
-`lookup` restricts or orders the candidates offered for an ordinary reference:
+`lookup` restricts or orders the candidates offered for a model reference:
 
 ```yaml
 - name: manager
@@ -972,7 +972,8 @@ that enum definition.
   lookup: 'from(users) order(login)'
 ```
 
-It does not compute the stored value of `manager`.
+It does not compute the stored value of `manager`. Enum candidates come from
+the enum's `items` in declaration order.
 
 ### Collection membership in queries
 
