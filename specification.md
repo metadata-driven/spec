@@ -586,8 +586,10 @@ models:
 
 Migration tools can use these fields to match declarations across configurations.
 A storage adapter can use `previous_set` for a table and an attribute's
-`previous_name` for a stored column. Support for applying renames depends on
-the migration tool or storage adapter.
+`previous_name` for a stored column. Storage renames apply within the same
+source. A model stored in several sources can apply the same set rename to
+each physical fragment. Support for applying renames depends on the migration
+tool or storage adapter.
 
 ## Type expressions
 
