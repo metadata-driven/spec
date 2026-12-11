@@ -93,8 +93,9 @@ The Go metadata API exposes the distinction with typed lookups:
 
 | Lookup | Result |
 | --- | --- |
-| `Meta.TypeByName("user.type")` | The enum definition with its own presentation and `items`. |
-| `Meta.AttrByName("user.type")` | The attribute definition with `user.type` as its resolved value type. |
+| `Meta.Type("user.type")` or `Meta.Enum("user.type")` | The enum definition with its own presentation and `items`. |
+| `Meta.Attr("user.type")` | The attribute definition with `user.type` as its resolved value type. |
+| `Meta.EnumItem("user.type.admin")` | The metadata for the `admin` value of the enum. |
 
 An editor or other caller addressing either kind of node can use the namespace
 along with the path. The Go model generator works from the normalized type and

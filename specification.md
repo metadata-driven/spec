@@ -390,7 +390,7 @@ models:
 | `to_icon` | Optional instance icon as a literal or template. |
 | `source` | Default authoritative source. |
 | `domains` | Domain name or ordered list of names. Provides the default for attributes. |
-| `set` | Canonical queryable set name. Defaults to `name` when omitted. An empty string or `null` disables the set. |
+| `set` | Canonical queryable set name. Defaults to `name` when omitted, empty, or `null`. |
 | `previous_set` | Optional former effective set name for a configuration transition. |
 | `set_title` | Set title. When omitted or empty, defaults to the effective set name with its first letter capitalized. |
 | `set_description` | Set description. |
@@ -446,9 +446,7 @@ instance value empty. The collection has its own presentation through
 
 ### Identifiers
 
-The parser adds an unsigned 64-bit `id` attribute to every model with a
-queryable set, including models that use the default set name. A model whose
-`set` is explicitly empty or `null` has no identifier attribute. The name `id`
+The parser adds an unsigned 64-bit `id` attribute to every model. The name `id`
 is reserved in model attribute declarations. Model references, indexes,
 queries, and templates can use the generated attribute.
 
@@ -821,7 +819,7 @@ For an enum, the effective ID is an unsigned 64-bit integer. Different
 enums may reuse the same IDs. A readable enum assignment is resolved by `name`,
 while a storage adapter persists the effective ID.
 
-For a predefined item of a set-backed model, the effective ID is an unsigned
+For a predefined model item, the effective ID is an unsigned
 64-bit integer that supplies the element's generated `id` attribute. The
 effective ID must be unique across the model's canonical set. Reserve these
 IDs in persistent storage. Bootstrap uses an existing record with the same ID
@@ -882,14 +880,17 @@ Within a model, named and inline declarations share the type namespace. Two
 such declarations of `user.type` are an error. Attributes have their own
 namespace, so the named enum and the attribute `user.type` can coexist.
 
-In Go, `TypeByName("user.type")` and `EnumByName("user.type")` return the enum
-definition. `AttrByName("user.type")` returns the field. The generic
-`Lookup("user.type")` resolves to the enum at this shared path. An exact path
-takes precedence. A short name selects the first match in `Types()` or
-`Enums()` order. Root enums precede model-scoped enums, which follow model
-declaration order. YAML references to model-scoped enums use the full path.
+In Go, `Type("user.type")` and `Enum("user.type")` return the enum definition.
+`Attr("user.type")` returns the field. The generic `Lookup("user.type")` resolves
+to the enum at this shared path. `Type` and `Enum` give exact paths precedence.
+A short name selects the first match in `Types()` or `Enums()` order, respectively.
+Root enums precede model-scoped enums, which follow model declaration order.
+YAML references to model-scoped enums use the full path.
 
-`AttrByName` also follows attribute references. If `user.orders` targets
+`EnumItem("user.type.admin")` returns the enum value. The enum portion may also
+use a short name, as in `EnumItem("type.admin")`.
+
+`Attr` also follows attribute references. If `user.orders` targets
 `order`, then `user.orders.account`, `user.order.account`, and `order.account`
 resolve to the same attribute. A declared field takes precedence over an
 alias based on the reference's target model name.
@@ -1008,8 +1009,8 @@ collection. Query execution remains subject to provider support.
   query: 'from(orders) where(user={{id}}) order(ts)'
 ```
 
-For a model, `from(...)` names the value of its `set` property, never the model
-metadata path. For an enum, it may name the enum type path directly. The query
+For a model, `from(...)` names its effective set. This is the model name when
+`set` is omitted, empty, or `null`. For an enum, use the enum type path. The query
 parser treats the source name as a single token: ASCII letters, digits,
 underscores, hyphens, and dots are allowed; slashes are not. It does not split
 the name at dots. No set metadata node is created. A query template in an
@@ -1033,7 +1034,7 @@ the query result must be compatible with the declared `set<T>` type.
 
 ## Predefined items
 
-`items` on a set-backed model declares records identified by stable IDs. A
+`items` on a model declares records identified by stable IDs. A
 named item resolves to the same record as a lookup by its ID in the model's
 set within the active application context.
 
@@ -1158,7 +1159,7 @@ A conforming parser or compiler should:
 1. Preserve the order of every declared sequence.
 2. Require unique names inside each scope.
 3. Reject an explicit `id` in model `attrs` and add the generated `id`
-   attribute of type `id` to every model declaring `set`.
+   attribute of type `id` to every model.
 4. Derive a missing item ID from its one-based sequence position and validate
    the uniqueness and type of every effective ID.
 5. Resolve all domain, source, model, enum, attribute, index, and model-set-name
