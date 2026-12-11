@@ -824,14 +824,15 @@ For a predefined model item, the effective ID is an unsigned
 effective ID must be unique across the model's canonical set. Reserve these
 IDs in persistent storage. Bootstrap uses an existing record with the same ID
 as the predefined item. Normalized item metadata exposes the effective ID even
-when the raw YAML omitted the `id` key.
+when the raw YAML omitted the `id` key. In Go, both `meta.Item` and
+`meta.EnumItem` expose it through `ItemID() uint64`.
 
 ## Enumerations
 
 An enumeration defines an ordered set of values. The parser represents each
 root, model, or inline declaration as a `KindEnum` node. The enum node owns its
 `items` and has predefined string attributes `name`, `title`, `description`,
-and `icon`. The enum and its read-only items use the memory source.
+and `icon`. These metadata attributes use the memory source.
 
 ### Named enums
 
@@ -887,8 +888,11 @@ A short name selects the first match in `Types()` or `Enums()` order, respective
 Root enums precede model-scoped enums, which follow model declaration order.
 YAML references to model-scoped enums use the full path.
 
-`EnumItem("user.type.admin")` returns the enum value. The enum portion may also
-use a short name, as in `EnumItem("type.admin")`.
+`EnumItem("user.type.admin")` returns the enum value as a `meta.EnumItem`.
+The enum portion may also use a short name, as in `EnumItem("type.admin")`.
+On the enum itself, `Item("admin")` looks up a local name and `ItemByID(id)`
+looks up a numeric ID. Both return the same nodes as `Items()`, or nil if
+the value is absent. `Items()` returns values in declaration order.
 
 `Attr` also follows attribute references. If `user.orders` targets
 `order`, then `user.orders.account`, `user.order.account`, and `order.account`
