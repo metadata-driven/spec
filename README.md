@@ -346,4 +346,10 @@ specification and any affected examples in the same pull request.
 
 ## License
 
-The specification and its examples are licensed under [CC BY 4.0](LICENSE).
+The MDD specification is licensed under [CC BY 4.0](LICENSE).
+
+All YAML examples, including those embedded in the documentation,
+are released under [CC0 1.0](examples/LICENSE). You can freely copy, modify and use
+them in any project, including commercial projects, without attribution.
+
+Links to the MDD specification are always appreciated.

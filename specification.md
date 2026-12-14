@@ -4,7 +4,9 @@
 > define the MDD metadata format independently of any implementation.
 
 Created by [Denis Glazkov (@denisskin)](https://github.com/denisskin).
-Licensed under [CC BY 4.0](LICENSE).
+The MDD specification is licensed under [CC BY 4.0](LICENSE).
+All YAML examples, including those embedded in this document, are released
+under [CC0 1.0](examples/LICENSE).
 
 Metadata-Driven Development (MDD) is an architectural approach to designing
 information systems based on metadata. The metadata describes a shared model
