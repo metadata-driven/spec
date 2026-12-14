@@ -22,6 +22,9 @@ Mega Game is a fictional multiplayer gaming platform with an online store. A
 player account has a login and a display name. The `invited_by` field references
 the player who sent the invitation, and `friends` stores a list of players.
 
+The first entry in `sources`, `maindb`, is the default for player data.
+The `avatar` field uses `files`, and `latitude` and `longitude` use `realtime`.
+
 ```yaml
 # MDD (Metadata-Driven Development) configuration
 # Application models, data structures, storage and presentation.
@@ -33,6 +36,16 @@ name: mega_game
 title: Mega Game
 description: Mega Game sample application with multiplayer game servers and an online store
 icon: 🕹️
+
+sources:
+  - name: maindb
+    conn: 'mysql://app@/game'
+
+  - name: realtime
+    conn: 'redis:localhost:6379'
+
+  - name: files
+    conn: 'file:./uploads'
 
 models:
   - name: user
@@ -92,13 +105,12 @@ models:
       - name: latitude
         title: Latitude
         type: number(9,6)
-        source: realtime_db
+        source: realtime
 
       - name: longitude
         title: Longitude
         type: number(9,6)
-        source: realtime_db
-
+        source: realtime
 ```
 
 `user` names the model, `users` names the set you can query, and `user.login`
@@ -262,23 +274,23 @@ attrs:
 ## Connect databases and add indexes
 
 Mega Game stores player accounts in MySQL and its game server registry in
-PostgreSQL. It also uses Redis for frequently updated data. Each model selects
-its default provider through `source`. The unique index on `login` enforces
+PostgreSQL. It also uses Redis for frequently updated data. A model can
+override the default source with `source`. The unique index on `login` enforces
 distinct player logins.
 
 ```yaml
 sources:
   - name: maindb
-    conn: 'mysql://mega_game_app@/mega_game'
+    conn: 'mysql://app@/game'
 
   - name: gamedb
-    conn: 'postgres://mega_game_ops@localhost:5432/mega_game_hosts'
+    conn: 'postgres://localhost/hosts'
 
   - name: realtime
-    conn: 'redis:localhost:6379/0'
+    conn: 'redis:localhost:6379'
 
   - name: files
-    conn: 'file:./var/mega-game/uploads'
+    conn: 'file:./uploads'
 
 models:
   - name: user
