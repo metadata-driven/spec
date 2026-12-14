@@ -38,7 +38,7 @@ platform with an online store. See [`examples/canonical.yaml`](examples/canonica
 # Application models, data structures, storage and presentation.
 # https://github.com/metadata-driven/spec
 mdd: 1.0
-revision: 1.0.0
+revision: 1.1.0
 
 name: mega_game
 title: Mega Game
@@ -626,6 +626,7 @@ models:
     attrs:
       - name: display_name
         previous_name: nickname
+        type: string(50)
 ```
 
 Migration tools can use these fields to match declarations across configurations.

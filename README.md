@@ -27,7 +27,7 @@ the player who sent the invitation, and `friends` stores a list of players.
 # Application models, data structures, storage and presentation.
 # https://github.com/metadata-driven/spec
 mdd: 1.0
-revision: 1.0.0
+revision: 1.1.0
 
 name: mega_game
 title: Mega Game
@@ -53,7 +53,7 @@ models:
 
       - name: name
         title: Display name
-        type: string
+        type: string(50)
 
       - name: bio
         title: Bio
@@ -227,7 +227,7 @@ attrs:
     attrs:
       - name: name
         title: Display name
-        type: string
+        type: string(50)
 
       - name: invited_by
         title: Invited by

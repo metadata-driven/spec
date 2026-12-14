@@ -2,7 +2,7 @@
 # Application models, data structures, storage and presentation.
 # https://github.com/metadata-driven/spec
 mdd: 1.0
-revision: 1.0.0
+revision: 1.1.0
 
 name: mega_game
 title: Mega Game
@@ -111,7 +111,8 @@ models:
 
           - name: display_name
             previous_name: nickname
-            title: Display name # Defaults to string(255).
+            title: Display name
+            type: string(50)
 
           - name: bio
             title: Biography
