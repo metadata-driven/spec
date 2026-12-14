@@ -23,6 +23,9 @@ player account has a login and a display name. The `invited_by` field references
 the player who sent the invitation, and `friends` stores a list of players.
 
 ```yaml
+# MDD (Metadata-Driven Development) configuration
+# Application models, data structures, storage and presentation.
+# https://github.com/metadata-driven/spec
 mdd: 1.0
 revision: 1.0.0
 
