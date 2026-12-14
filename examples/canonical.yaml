@@ -1,4 +1,6 @@
-version: 1.0
+mdd: 1.0
+revision: 1.0.0
+
 name: mega_game
 title: Mega Game
 description: Mega Game sample application with multiplayer game servers and an online store

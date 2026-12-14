@@ -23,6 +23,9 @@ player account has a login and a display name. The `invited_by` field references
 the player who sent the invitation, and `friends` stores a list of players.
 
 ```yaml
+mdd: 1.0
+revision: 1.0.0
+
 name: mega_game
 title: Mega Game
 description: Mega Game sample application with multiplayer game servers and an online store

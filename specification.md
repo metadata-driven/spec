@@ -34,7 +34,9 @@ platform with an online store. See [`examples/canonical.yaml`](examples/canonica
 ## Document structure
 
 ```yaml
-version: 1.0
+mdd: 1.0
+revision: 1.0.0
+
 name: mega_game
 title: Mega Game
 description: Mega Game sample application with multiplayer game servers and an online store
@@ -49,7 +51,8 @@ sources: []
 
 | Field | Meaning |
 | --- | --- |
-| `version` | Optional version of the metadata format. |
+| `mdd` | Optional MDD format version. Defaults to the parser's current format version. |
+| `revision` | Optional configuration revision. Defaults to `1.0.0`. |
 | `name` | Optional stable application name. Defaults to `project`. |
 | `title` | Optional application display title. |
 | `description` | Optional application description. |
@@ -76,9 +79,9 @@ the field.
 
 ## Format version
 
-The metadata format defined here is version `1.0`. The root `version` field
+The metadata format defined here is version `1.0`. The root `mdd` field
 consists of two non-negative decimal integers separated by a dot (`major.minor`).
-Both `version: 1.10` and `version: "1.10"` represent the string `"1.10"`, with
+Both `mdd: 1.10` and `mdd: "1.10"` represent the string `"1.10"`, with
 major version `1` and minor version `10`. The parser preserves the digits of the
 YAML scalar. If the field is absent, the parser uses its current format version.
 
@@ -87,10 +90,45 @@ any minor version of a supported major version, including a later minor version.
 It must reject a document that specifies an unsupported major version or a
 malformed version.
 
-A minor revision may add optional features that an earlier parser can safely
+A minor format version may add optional features that an earlier parser can safely
 ignore. An addition or change that would cause an earlier parser to build a
 different schema or change the meaning of existing metadata requires a new
 major version.
+
+## Configuration revision
+
+The root `revision` identifies the entire configuration within one application's
+history. Parsers use only `mdd` to check format compatibility.
+
+Write `revision` as three non-negative decimal integers in
+`major.schema.minor` form. Quoted and unquoted scalars are equivalent.
+Omitting `revision` implies `1.0.0`. Authors may use `0.x.x` during initial
+development and select `1.0.0` for the first release.
+
+For example, in `revision: 2.15.37`, the author selected release `2`, the
+storage schema across all sources is `2.15`, and the full configuration
+revision is `2.15.37`. Compare components numerically from left to right.
+For example, `2.15.10` follows `2.15.9`.
+
+When saving a configuration, apply only the first matching rule below.
+
+| Change from `2.15.37` | Rule | Next revision |
+| --- | --- | --- |
+| The author explicitly starts a new major release | Increment `major` and reset both lower components | `3.0.0` |
+| The effective storage schema changes in any source | Increment `schema` and reset `minor` | `2.16.0` |
+| Other configuration content changes | Increment `minor` | `2.15.38` |
+| Only YAML formatting or comments change | Keep the revision | `2.15.37` |
+
+Schema changes include adding, removing or renaming a table or column,
+changing a stored type or index, and moving a column between sources.
+Changing a title, icon, template or predefined record alone advances
+`minor`. Changing a column and its title together advances only `schema`
+and resets `minor` to zero.
+
+A new major release changes the schema identifier even if storage stays
+the same. Each deployment tracks its applied migrations separately.
+Reading a configuration or editing application records leaves the
+configuration revision unchanged.
 
 ## Common metadata object
 
