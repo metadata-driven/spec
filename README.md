@@ -30,7 +30,7 @@ The `avatar` field uses `files`, and `latitude` and `longitude` use `realtime`.
 # Application models, data structures, storage and presentation.
 # https://github.com/metadata-driven/spec
 mdd: 1.0
-revision: 1.1.0
+revision: 1.1.1
 
 name: mega_game
 title: Mega Game
@@ -248,6 +248,8 @@ attrs:
 
 ## Format values in forms
 
+New orders start with `usd` as their currency. The form shows this
+`default_value` immediately and the user can change it.
 In the `order` model, `format` controls how the amount is displayed and how the
 form parses input. `unit` shows the selected currency next to the amount. For
 example, an order for `1250` with `currency: eur` can display as `1,250.00 EUR`
@@ -258,6 +260,7 @@ attrs:
   - name: currency
     title: Currency
     type: enum
+    default_value: usd
     items:
       - name: usd
         title: USD
@@ -341,6 +344,7 @@ and a list of references to other players.
 attrs:
   - name: tags
     type: string[]
+    default_value: [new]
 
   - name: best_friends
     type: user[]

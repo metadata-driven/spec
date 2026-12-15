@@ -2,7 +2,7 @@
 # Application models, data structures, storage and presentation.
 # https://github.com/metadata-driven/spec
 mdd: 1.0
-revision: 1.1.0
+revision: 1.1.1
 
 name: mega_game
 title: Mega Game
@@ -95,6 +95,7 @@ models:
       - name: active
         title: Active
         type: bool
+        default_value: true
 
       - group: general
         title: General
@@ -160,6 +161,7 @@ models:
       - name: manager
         title: Manager
         type: user
+        default_value: super_admin
         lookup: 'from(users) where(permissions &= manage_users) order(login)'
 
       - name: invited_by
@@ -174,10 +176,12 @@ models:
       - name: tags
         title: Tags
         type: string[]
+        default_value: [new]
 
       - name: type
         title: User type
         type: user.type
+        default_value: user
         index: regular
 
       - name: previous_type
@@ -321,6 +325,7 @@ models:
       - name: status
         title: Status
         type: enum
+        default_value: draft
         items:
           - name: draft
             title: Draft
@@ -337,6 +342,7 @@ models:
       - name: currency
         title: Currency
         type: currency
+        default_value: usd
 
       - name: amount
         title: 'Enter amount in {{currency.title}}'

@@ -40,7 +40,7 @@ platform with an online store. See [`examples/canonical.yaml`](examples/canonica
 # Application models, data structures, storage and presentation.
 # https://github.com/metadata-driven/spec
 mdd: 1.0
-revision: 1.1.0
+revision: 1.1.1
 
 name: mega_game
 title: Mega Game
@@ -126,7 +126,7 @@ When saving a configuration, apply only the first matching rule below.
 
 Schema changes include adding, removing or renaming a table or column,
 changing a stored type or index, and moving a column between sources.
-Changing a title, icon, template or predefined record alone advances
+Changing a title, icon, template, `default_value` or predefined record alone advances
 `minor`. Changing a column and its title together advances only `schema`
 and resets `minor` to zero.
 
@@ -522,6 +522,7 @@ attrs:
 | Common fields | Attribute identity and presentation. |
 | `previous_name` | Optional former name of the attribute within its owning model. |
 | `type` | Complete value type expression. Defaults to `string(255)` when omitted or `null`. Use `string` to leave the length unspecified. |
+| `default_value` | Optional literal assigned when a new element is created. |
 | `format` | Optional type-specific input and display pattern. |
 | `unit` | Optional trailing-unit presentation. |
 | `multiline` | Optional boolean. Uses a multiline control such as a `textarea` for a text input. Defaults to `false`. |
@@ -532,6 +533,42 @@ attrs:
 | `lookup` | Query used to present selectable candidates for a model reference. |
 | `query` | Query used to compute a `set<T>` value. |
 | `items` | Values declared by an inline `enum` or `enum[]`. |
+
+### Initial attribute values
+
+```yaml
+attrs:
+  - name: active
+    type: bool
+    default_value: true
+
+  - name: currency
+    type: currency
+    default_value: usd
+
+  - name: manager
+    type: user
+    default_value: super_admin
+
+  - name: tags
+    type: string[]
+    default_value: [new]
+```
+
+`default_value` follows the same rules as [predefined item data](#predefined-items).
+Use the local item name for an enum value or a predefined record.
+Collections take a sequence of values.
+Strings are literal, including any template delimiters. Omitting the field
+or setting it to `null` leaves the attribute unset.
+
+Each new element receives its own copy before it is returned to the caller
+or displayed in a form. Explicit assignments override the initial value,
+including `false`, `0`, `""` and `[]`. Clearing a field never reapplies the
+default. Existing records, predefined item initialization and storage schema
+defaults are unaffected.
+
+The generated `id`, queryable sets and automatic timestamps cannot declare
+`default_value`.
 
 ### Automatic timestamps
 
@@ -940,7 +977,8 @@ In Go, `Type("user.type")` and `Enum("user.type")` return the enum definition.
 to the enum at this shared path. `Type` and `Enum` give exact paths precedence.
 A short name selects the first match in `Types()` or `Enums()` order, respectively.
 Root enums precede model-scoped enums, which follow model declaration order.
-YAML references to model-scoped enums use the full path.
+The YAML `type` field uses the full path of a model-scoped enum, such as
+`type: user.type`. Its values use local names, such as `default_value: admin`.
 
 `EnumItem("user.type.admin")` returns the enum value as a `meta.EnumItem`.
 The enum portion may also use a short name, as in `EnumItem("type.admin")`.
@@ -1125,10 +1163,15 @@ operations can read and update omitted attributes through the model's normal
 storage and transaction rules. Predefined records are protected from deletion
 through the ordinary model API.
 
-Enum values are short in an assignment because the target attribute supplies
-the enum context:
+In `default_value` and `items[].data`, the attribute type determines which
+enum or model owns each item. Use only the item's local `name` for both
+scalar values and collection entries. Qualified paths are invalid here.
+A model reference can also point directly to a record by numeric ID.
 
 ```text
+manager: super_admin
+    -> user.super_admin
+
 type: admin
     -> user.type.admin
 
@@ -1137,8 +1180,8 @@ permissions: [manage_users, manage_orders]
     -> user.permissions.manage_orders
 ```
 
-Outside an attribute assignment context, use the full metadata path when an
-enum item must be addressed unambiguously.
+Use canonical paths such as `user.super_admin` and `user.type.admin` for
+metadata lookup outside an attribute assignment.
 
 ## Indexes
 
@@ -1232,7 +1275,7 @@ A conforming parser or compiler should:
 9. Normalize the attribute's `index` shorthand to explicit index metadata.
 10. Resolve source inheritance and each attribute's effective domains.
 11. Validate an attribute format's syntax and compatibility with its value type.
-12. Validate predefined values against model attributes and enum types.
+12. Validate predefined values and attribute defaults against their declared types.
 13. Preserve presentation expressions as strings without interpreting or
     validating the template language in metadata.
 14. Permit `unit` only on attributes.
