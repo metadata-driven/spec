@@ -498,6 +498,12 @@ The parser adds an `id` attribute to every model. The name `id`
 is reserved in model attribute declarations. Model references, indexes,
 queries, and templates can use the generated attribute.
 
+The parser reserves the `id` type for the generated identifier. Declared
+attributes, including those inside groups, must not use `id` or `id[]`.
+Use a model name for a reference, such as `payment_method`, or append
+`[]` for a list of references. Use `int` or `string` for an external
+identifier that has no corresponding model.
+
 IDs use signed 64-bit integers (`int64` in Go). Stored records, predefined
 model items and enum items have positive IDs. Zero identifies a new record
 before the driver assigns its ID and represents an unset reference.
@@ -710,7 +716,6 @@ enum uses its path, for example `set<user.type>`.
 
 | Type | Meaning |
 | --- | --- |
-| `id` | Non-negative signed 64-bit integer. Zero means unset. |
 | `bool` | Boolean value. |
 | `int` | Signed integer. |
 | `number` | Exact numeric value with provider defaults. |
@@ -1264,8 +1269,8 @@ A conforming parser or compiler should:
 
 1. Preserve the order of every declared sequence.
 2. Require unique names inside each scope.
-3. Reject an explicit `id` in model `attrs` and add the generated `id`
-   attribute of type `id` to every model.
+3. Reject declared attributes named `id` or typed `id` or `id[]`, including
+   grouped attributes. Add the system attribute `id` of type `id` to every model.
 4. Derive a missing item ID from its one-based sequence position and validate
    the uniqueness and type of every effective ID.
 5. Resolve all domain, source, model, enum, attribute, index, and model-set-name
