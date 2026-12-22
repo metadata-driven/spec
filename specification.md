@@ -269,6 +269,7 @@ models:
         attrs:
           - name: login
             type: string(25)
+
           - name: avatar
             type: file
 ```
@@ -947,7 +948,9 @@ enums:
     title: Statuses
     items:
       - name: created
+
       - name: done
+
       - name: canceled
 
 models:

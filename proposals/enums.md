@@ -20,7 +20,9 @@ enums:
     title: Statuses
     items:
       - name: created
+
       - name: done
+
       - name: canceled
 
 models:

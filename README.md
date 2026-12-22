@@ -264,6 +264,7 @@ attrs:
     items:
       - name: usd
         title: USD
+
       - name: eur
         title: EUR
 
