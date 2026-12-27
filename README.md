@@ -226,14 +226,15 @@ items:
 
 ## Group fields for forms
 
-Moving `name` and `invited_by` into a `profile` group under `user.attrs` lets
+Moving `name` and `invited_by` into a “Player profile” group under `user.attrs` lets
 an editor render them together as a section of the player form. Their paths
-are still `user.name` and `user.invited_by`.
+are still `user.name` and `user.invited_by`. The `group` value supplies the
+section title unless `title` overrides it. Add `name: profile` to keep the
+group path stable when rearranging sections.
 
 ```yaml
 attrs:
-  - group: profile
-    title: Player profile
+  - group: Player profile
     description: Display name and invitation details
     icon: 👤
     attrs:

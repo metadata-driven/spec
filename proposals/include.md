@@ -55,8 +55,8 @@ models:
     source: maindb
     domains: website
     attrs:
-      - group: profile
-        title: Profile
+      - group: Profile
+        name: profile
         attrs:
           - name: login
             type: string(25)
@@ -84,7 +84,8 @@ models:
   - name: user
     domains: billing
     attrs:
-      - group: profile
+      - group: Profile
+        name: profile
         attrs:
           - name: billing_email
             type: string
@@ -131,7 +132,7 @@ value. Compare `options` as a single value, with mapping key order ignored.
 | Model properties | Apply the same agreement rule to `set`, `source`, `title`, `description`, `icon`, `set_*`, and other properties without a specific merge rule. |
 | Model `domains` | Normalize a single name to a one-element list and validate each list. Combine lists in declaration order and keep the first occurrence of each domain across fragments. |
 | Model `attrs` | Append new attributes in declaration order. Each attribute is declared in full in one fragment. Its name must be unique across the model, including grouped and ungrouped attributes. An inline enum and its `items` belong to its attribute's declaration. |
-| Attribute groups | Merge groups with the same `group` in a model. Keep the group's first position and append its new members in declaration order. The agreement rule applies to group properties such as `title`, `description`, and `icon`. Flatten the completed `attrs` list in order, expanding each group at its position. Attribute paths stay model-relative, for example `user.billing_email`. |
+| Attribute groups | Merge groups with the same explicit `name` in a model. Keep unnamed groups separate and assign their names after merging. Keep the group's first position and append its new members in declaration order. The agreement rule applies to group properties such as `group`, `title`, `description`, and `icon`. Flatten the completed `attrs` list in order, expanding each group at its position. Attribute paths stay model-relative, for example `user.billing_email`. |
 | Model `indexes` | Append declarations in order. Indexes can reference fields from different files. Repeated explicit index names are errors. For unnamed indexes, a duplicate can be identified by index type, ordered attribute names, and effective source after resolution. Apply the existing rules for attribute index shorthand to the combined model. |
 | Model `items` | Append items in order. Validate names and effective IDs in the final sequence. Implicit IDs are one-based positions in that sequence. Use explicit IDs for persisted items whose positions can change when files are reordered. |
 
