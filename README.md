@@ -203,6 +203,26 @@ attrs:
     query: 'from(sessions) where(user={{id}}) order(ts)'
 ```
 
+## Declare order lines
+
+An order can declare its lines [inline or under `models`](specification.md#submodels).
+The parser gives each line an ID and an `owner` reference to the order. It
+also filters the order's `lines` attribute by that reference. A report can
+use `from(order.lines)` to query lines across all orders.
+
+```yaml
+models:
+  - name: order
+    set: orders
+    attrs:
+      - name: lines
+        model:
+          name: line
+          attrs:
+            - name: quantity
+              type: int
+```
+
 ## Declare predefined records
 
 A model's `items` can declare records that come with the application. The
